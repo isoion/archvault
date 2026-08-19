@@ -1,0 +1,90 @@
+{
+  "structure_name": "ArchVault Documentary Format",
+  "target_duration_sec": 360,
+  "segments": [
+    {
+      "id": "hook",
+      "name": "The Hook",
+      "purpose": "Grab attention immediately with a mysterious or captivating question, visually stunning image, or paradoxical statement.",
+      "duration_range": [15, 30],
+      "narration_guidelines": "Start in the middle of the action. Ask a thought-provoking question. Keep it under 3 sentences.",
+      "visual_guidelines": "High-impact visuals. Fast cuts. Breathtaking drone shots or intense close-ups.",
+      "example_narration_en": "Deep in the Swiss Alps, a mountain is hollowing itself out from the inside. But this isn't nature's doing—it's the most ambitious engineering project of the century.",
+      "example_narration_es": "En lo profundo de los Alpes suizos, una montaña se está vaciando desde adentro. Pero no es obra de la naturaleza: es el proyecto de ingeniería más ambicioso del siglo.",
+      "tone": "Mysterious, Urgent",
+      "transition_to_next": "Abrupt cut to historical context or calm establishing shot."
+    },
+    {
+      "id": "setup",
+      "name": "The Setup",
+      "purpose": "Provide the necessary background, context, and the fundamental 'why' of the project.",
+      "duration_range": [45, 60],
+      "narration_guidelines": "Provide context without being boring. Focus on the human element or the grand scale of the need.",
+      "visual_guidelines": "Archival footage, maps, wide establishing shots, time-lapses of crowds or traffic.",
+      "example_narration_en": "For decades, European freight traffic choked the narrow mountain passes, slowing trade and poisoning the pristine alpine air.",
+      "example_narration_es": "Durante décadas, el tráfico de carga europeo atascó los estrechos pasos de montaña, frenando el comercio y envenenando el prístino aire alpino.",
+      "tone": "Informative, Grounded",
+      "transition_to_next": "Introduce the massive scale of the proposed solution."
+    },
+    {
+      "id": "tension",
+      "name": "The Tension",
+      "purpose": "Highlight the primary engineering challenge or problem that makes the project seem impossible.",
+      "duration_range": [60, 90],
+      "narration_guidelines": "Emphasize the stakes. What could go wrong? Why did experts say it couldn't be done? Focus on specific, tangible obstacles.",
+      "visual_guidelines": "Diagrams showing the problem, dramatic lighting, stormy weather shots, construction struggle.",
+      "example_narration_en": "The proposed route required tunneling under 2,000 meters of solid granite. At that depth, temperatures reach 50 degrees Celsius, and the pressure can make rock explode like shrapnel.",
+      "example_narration_es": "La ruta propuesta requería perforar bajo 2.000 metros de granito sólido. A esa profundidad, las temperaturas alcanzan los 50 grados centígrados y la presión puede hacer que la roca explote como metralla.",
+      "tone": "Tense, Foreboding",
+      "transition_to_next": "A moment of doubt followed by the introduction of the innovative solution."
+    },
+    {
+      "id": "pivot",
+      "name": "The Pivot",
+      "purpose": "Introduce the unexpected solution, breakthrough technology, or genius insight that overcame the tension.",
+      "duration_range": [30, 45],
+      "narration_guidelines": "The 'Aha!' moment. Shift from despair to ingenuity. Keep the technical explanation accessible.",
+      "visual_guidelines": "CGI cross-sections, blueprints coming to life, close-ups of specific machinery or materials.",
+      "example_narration_en": "Instead of blasting through, engineers brought in the 'Gripper'—a massive Tunnel Boring Machine that doesn't just dig; it places concrete rings as it moves, fortifying the tunnel instantly.",
+      "example_narration_es": "En lugar de volar la montaña, los ingenieros trajeron el 'Gripper': una tuneladora masiva que no solo cava; coloca anillos de hormigón a medida que avanza, fortificando el túnel instantáneamente.",
+      "tone": "Inspiring, Technical but accessible",
+      "transition_to_next": "Show the machine or solution in action."
+    },
+    {
+      "id": "payoff",
+      "name": "The Payoff",
+      "purpose": "Detailed explanation of the engineering feat in action and the sheer scale of the accomplishment.",
+      "duration_range": [75, 105],
+      "narration_guidelines": "Celebrate the achievement with numbers and comparisons people can understand (e.g., 'enough concrete to build three Empire State Buildings').",
+      "visual_guidelines": "Sweeping cinematic shots of the completed structure, side-by-side comparisons, dynamic motion.",
+      "example_narration_en": "Operating 24/7 for a decade, they excavated 28 million tons of rock—enough to build five great pyramids. The result is the Gotthard Base Tunnel.",
+      "example_narration_es": "Operando 24 horas al día, 7 días a la semana durante una década, excavaron 28 millones de toneladas de roca, suficiente para construir cinco grandes pirámides. El resultado es el Túnel de Base de San Gotardo.",
+      "tone": "Triumphant, Grandiose",
+      "transition_to_next": "Fade to the modern-day impact."
+    },
+    {
+      "id": "conclusion",
+      "name": "The Conclusion",
+      "purpose": "The present-day result, the impact on society, and a final lingering thought.",
+      "duration_range": [30, 45],
+      "narration_guidelines": "Reflective and impactful. Summarize the legacy. End with a memorable line.",
+      "visual_guidelines": "Slow, majestic drone shots, people interacting with the structure, sunset/sunrise lighting.",
+      "example_narration_en": "Today, trains pass through the mountain at 250 kilometers per hour, connecting Europe in ways previously thought impossible. A monument not just to concrete and steel, but to human determination.",
+      "example_narration_es": "Hoy, los trenes atraviesan la montaña a 250 kilómetros por hora, conectando a Europa de formas que antes se creían imposibles. Un monumento no solo al hormigón y al acero, sino a la determinación humana.",
+      "tone": "Reflective, Awe-inspiring",
+      "transition_to_next": "End card."
+    },
+    {
+      "id": "cta",
+      "name": "Call to Action (Optional)",
+      "purpose": "Engage the audience and encourage interaction.",
+      "duration_range": [10, 15],
+      "narration_guidelines": "Direct, friendly, and related to the topic.",
+      "visual_guidelines": "On-screen text, engaging host or animated logo.",
+      "example_narration_en": "What engineering marvel should we explore next? Let us know in the comments, and don't forget to subscribe.",
+      "example_narration_es": "¿Qué maravilla de la ingeniería deberíamos explorar a continuación? Cuéntanos en los comentarios y no olvides suscribirte.",
+      "tone": "Conversational, Inviting",
+      "transition_to_next": "None"
+    }
+  ]
+}

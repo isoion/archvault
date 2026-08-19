@@ -94,32 +94,25 @@ class Orchestrator:
                 logger.error(f"Episode {episode_id}: fact check failed after {MAX_FACT_CHECK_RETRIES} attempts")
                 await self._broadcast(episode_id, "fact_checking", "failed", "Max retries exceeded")
 
-            # ── Stage 5 & 6: Video + Audio (parallel) ────────────────
-            await self._broadcast(episode_id, "production", "started", "Video + Audio in parallel")
+            # ── Stage 5: Omni Chunk Designer (Video + Audio combined) ──
+            await self._broadcast(episode_id, "production", "started", "Omni Flash Video+Audio Generation")
 
-            video_prompt_designer = VideoPromptDesignerAgent()
-            voice_audio = VoiceAudioAgent()
-
-            video_task = asyncio.create_task(
-                video_prompt_designer.run(script, self.db, episode_id)
-            )
-            audio_task = asyncio.create_task(
-                voice_audio.run(script, self.db, episode_id)
-            )
-
-            video_prompts, audio_output = await asyncio.gather(video_task, audio_task)
+            from .omni_prompt_designer import OmniPromptDesignerAgent
+            omni_designer = OmniPromptDesignerAgent()
+            omni_chunks = await omni_designer.run(script, self.db, episode_id)
+            
             await self._broadcast(episode_id, "production", "completed")
 
-            # ── Stage 7: Video Assembly ──────────────────────────────
+            # ── Stage 6: Video Assembly ──────────────────────────────
             await self._broadcast(episode_id, "assembly", "started")
             editor = VideoEditorAgent()
             final_video = await editor.run(
-                {"video_prompts": video_prompts, "audio": audio_output, "script": script},
+                {"omni_chunks": omni_chunks, "script": script},
                 self.db, episode_id,
             )
             await self._broadcast(episode_id, "assembly", "completed")
 
-            # ── Stage 8: YouTube Upload ──────────────────────────────
+            # ── Stage 7: YouTube Upload ──────────────────────────────
             await self._broadcast(episode_id, "uploading", "started")
             uploader = YouTubeUploaderAgent()
             upload_result = await uploader.run(
@@ -135,7 +128,7 @@ class Orchestrator:
                 "youtube_url": upload_result.get("youtube_url"),
                 "total_cost": sum(
                     a.cost for a in [planner, researcher, writer, fact_checker,
-                                     video_prompt_designer, voice_audio, editor, uploader]
+                                     omni_designer, editor, uploader]
                 ),
             }
 

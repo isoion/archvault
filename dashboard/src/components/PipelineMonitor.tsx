@@ -3,9 +3,7 @@ import { useDashboardStore } from '../stores/dashboardStore';
 import { cn } from '../lib/utils';
 import { ArrowRight } from 'lucide-react';
 
-const STAGES = [
-  'Topic', 'Research', 'Script', 'Fact Check', 'Video', 'Audio', 'Edit', 'Upload'
-];
+const STAGES = ['Researcher', 'Fact-Check', 'Narrative', 'Visual', 'Production'];
 
 export default function PipelineMonitor() {
   const { agentStatuses } = useDashboardStore();

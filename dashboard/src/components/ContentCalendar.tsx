@@ -14,7 +14,7 @@ export default function ContentCalendar() {
     return {
       date,
       hasPublish,
-      title: hasPublish ? \`Episode \${i}\` : null
+      title: hasPublish ? `Episode ${i}` : null
     };
   });
 
@@ -34,13 +34,13 @@ export default function ContentCalendar() {
           {days.map((day, i) => (
             <div 
               key={i} 
-              className={\`aspect-square rounded flex flex-col items-center justify-center border \${
+              className={`aspect-square rounded flex flex-col items-center justify-center border ${
                 day.hasPublish 
                   ? 'bg-blue-500/10 border-blue-500/50' 
                   : 'bg-gray-950 border-gray-800'
-              }\`}
+              }`}
             >
-              <span className={\`text-xs \${day.hasPublish ? 'text-blue-400 font-bold' : 'text-gray-500'}\`}>
+              <span className={`text-xs ${day.hasPublish ? 'text-blue-400 font-bold' : 'text-gray-500'}`}>
                 {format(day.date, 'd')}
               </span>
               {day.hasPublish && (

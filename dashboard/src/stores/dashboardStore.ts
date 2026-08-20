@@ -8,7 +8,7 @@ interface DashboardState {
   costData: CostData;
   performanceData: PerformanceMetric[];
   fetchEpisodes: () => void;
-  startPipeline: () => void;
+  startPipeline: (topic: string, format_type: string) => void;
   updateAgentStatus: (name: string, status: Partial<AgentStatus>) => void;
   connectWebSocket: () => void;
 }
@@ -20,14 +20,11 @@ const MOCK_EPISODES: Episode[] = [
 ];
 
 const MOCK_AGENTS: AgentStatus[] = [
-  { name: 'Topic Agent', status: 'idle', currentTask: 'Waiting for trigger', progress: 0, lastUpdated: new Date().toISOString() },
-  { name: 'Research Agent', status: 'idle', currentTask: 'Waiting for topic', progress: 0, lastUpdated: new Date().toISOString() },
-  { name: 'Script Agent', status: 'working', currentTask: 'Drafting script for "Future of Space"', progress: 45, lastUpdated: new Date().toISOString() },
-  { name: 'Fact Check Agent', status: 'idle', currentTask: 'Waiting for script', progress: 0, lastUpdated: new Date().toISOString() },
-  { name: 'Video Agent', status: 'idle', currentTask: 'Waiting for script', progress: 0, lastUpdated: new Date().toISOString() },
-  { name: 'Audio Agent', status: 'idle', currentTask: 'Waiting for script', progress: 0, lastUpdated: new Date().toISOString() },
-  { name: 'Edit Agent', status: 'idle', currentTask: 'Waiting for assets', progress: 0, lastUpdated: new Date().toISOString() },
-  { name: 'Upload Agent', status: 'idle', currentTask: 'Waiting for final video', progress: 0, lastUpdated: new Date().toISOString() },
+  { name: 'Chief Researcher', status: 'idle', currentTask: 'Waiting for trigger', progress: 0, lastUpdated: new Date().toISOString() },
+  { name: 'Fact-Checker', status: 'idle', currentTask: 'Waiting for research', progress: 0, lastUpdated: new Date().toISOString() },
+  { name: 'Narrative Architect', status: 'idle', currentTask: 'Waiting for verified facts', progress: 0, lastUpdated: new Date().toISOString() },
+  { name: 'Visual Director', status: 'idle', currentTask: 'Waiting for script', progress: 0, lastUpdated: new Date().toISOString() },
+  { name: 'Production Coordinator', status: 'idle', currentTask: 'Waiting for visual cuts', progress: 0, lastUpdated: new Date().toISOString() }
 ];
 
 export const useDashboardStore = create<DashboardState>((set) => ({
@@ -44,8 +41,19 @@ export const useDashboardStore = create<DashboardState>((set) => ({
     // In a real app, this would be an API call
     console.log('Fetching episodes...');
   },
-  startPipeline: () => {
-    console.log('Starting pipeline...');
+  startPipeline: async (topic: string, format_type: string) => {
+    console.log(`Starting ${format_type} pipeline for: ${topic}`);
+    try {
+      const res = await fetch('http://localhost:8000/api/pipeline/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic, format_type })
+      });
+      const data = await res.json();
+      console.log('Pipeline started:', data);
+    } catch (e) {
+      console.error('Failed to start pipeline', e);
+    }
   },
   updateAgentStatus: (name, statusUpdate) => set((state) => ({
     agentStatuses: state.agentStatuses.map(agent => 

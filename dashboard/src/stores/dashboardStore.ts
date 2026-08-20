@@ -1,12 +1,23 @@
 import { create } from 'zustand';
 import { Episode, AgentStatus, PipelineStats, CostData, PerformanceMetric } from '../types';
 
+export interface StageOutputs {
+  research?: any;
+  fact_checking?: any;
+  script_writing?: any;
+  visual_direction?: any;
+  production?: any;
+}
+
 interface DashboardState {
   episodes: Episode[];
   agentStatuses: AgentStatus[];
   pipelineStats: PipelineStats;
   costData: CostData;
   performanceData: PerformanceMetric[];
+  stageOutputs: StageOutputs;
+  selectedTab: string;
+  setSelectedTab: (tab: string) => void;
   fetchEpisodes: () => void;
   startPipeline: (topic: string, format_type: string) => void;
   updateAgentStatus: (name: string, status: Partial<AgentStatus>) => void;
@@ -32,6 +43,9 @@ export const useDashboardStore = create<DashboardState>((set, get) => ({
   agentStatuses: MOCK_AGENTS,
   pipelineStats: { total: 2, inProgress: 1, completed: 1, failed: 0 },
   costData: { daily: 17.70, monthly: 150.25, perEpisode: 10.50 },
+  stageOutputs: {},
+  selectedTab: 'research',
+  setSelectedTab: (tab: string) => set({ selectedTab: tab }),
   performanceData: [
     { date: '2023-10-01', views: 5000, likes: 200, ctr: 3.5 },
     { date: '2023-10-02', views: 7500, likes: 350, ctr: 4.1 },
@@ -43,8 +57,10 @@ export const useDashboardStore = create<DashboardState>((set, get) => ({
   startPipeline: async (topic: string, format_type: string) => {
     console.log(`Starting ${format_type} pipeline for: ${topic}`);
     
-    // Reset agent statuses to idle
+    // Reset agent statuses to working/idle and clear previous outputs
     set((state) => ({
+      stageOutputs: {},
+      selectedTab: 'research',
       agentStatuses: state.agentStatuses.map(agent => ({
         ...agent,
         status: 'idle',
@@ -78,13 +94,13 @@ export const useDashboardStore = create<DashboardState>((set, get) => ({
       try {
         const data = JSON.parse(event.data);
         if (data.type === 'pipeline_update') {
-          const { stage, status, message } = data;
+          const { stage, status, message, data: payloadData } = data;
           
           let targetAgent = '';
           if (stage === 'research') targetAgent = 'Chief Researcher';
           if (stage === 'fact_checking') targetAgent = 'Fact-Checker';
           if (stage === 'script_writing') targetAgent = 'Narrative Architect';
-          if (stage === 'visual_design') targetAgent = 'Visual Director';
+          if (stage === 'visual_direction') targetAgent = 'Visual Director';
           if (stage === 'production') targetAgent = 'Production Coordinator';
           
           if (targetAgent) {
@@ -93,6 +109,17 @@ export const useDashboardStore = create<DashboardState>((set, get) => ({
               currentTask: message || (status === 'started' ? `Processing ${stage}...` : `Finished ${stage}`),
               progress: status === 'completed' ? 100 : status === 'started' ? 50 : 0
             });
+          }
+
+          // If stage completed with payload data, save to store and auto-switch tab
+          if (payloadData && status === 'completed') {
+            set((state) => ({
+              stageOutputs: {
+                ...state.stageOutputs,
+                [stage]: payloadData
+              },
+              selectedTab: stage
+            }));
           }
         }
       } catch (e) {

@@ -5,11 +5,8 @@ import Overview from './pages/Overview';
 import Pipeline from './pages/Pipeline';
 import Analytics from './pages/Analytics';
 import SettingsPage from './pages/Settings';
-import { useDashboardStore } from './stores/dashboardStore';
 
 function App() {
-  const { startPipeline } = useDashboardStore();
-
   return (
     <Router>
       <div className="flex h-screen overflow-hidden bg-gray-950 text-gray-50">
@@ -22,32 +19,35 @@ function App() {
             <span className="text-xl font-bold">ArchVault</span>
           </div>
           <nav className="flex-1 px-4 space-y-2">
-            <NavLink to="/" className={({isActive}) => \`flex items-center space-x-3 px-4 py-3 rounded-xl transition-colors \${isActive ? 'bg-gray-800 text-blue-400' : 'text-gray-400 hover:text-gray-100 hover:bg-gray-800/50'}\`}>
+            <NavLink 
+              to="/" 
+              className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-colors ${isActive ? 'bg-gray-800 text-blue-400' : 'text-gray-400 hover:text-gray-100 hover:bg-gray-800/50'}`}
+            >
               <LayoutDashboard size={20} />
               <span>Overview</span>
             </NavLink>
-            <NavLink to="/pipeline" className={({isActive}) => \`flex items-center space-x-3 px-4 py-3 rounded-xl transition-colors \${isActive ? 'bg-gray-800 text-blue-400' : 'text-gray-400 hover:text-gray-100 hover:bg-gray-800/50'}\`}>
+            <NavLink 
+              to="/pipeline" 
+              className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-colors ${isActive ? 'bg-gray-800 text-blue-400' : 'text-gray-400 hover:text-gray-100 hover:bg-gray-800/50'}`}
+            >
               <GitBranch size={20} />
               <span>Pipeline</span>
             </NavLink>
-            <NavLink to="/analytics" className={({isActive}) => \`flex items-center space-x-3 px-4 py-3 rounded-xl transition-colors \${isActive ? 'bg-gray-800 text-blue-400' : 'text-gray-400 hover:text-gray-100 hover:bg-gray-800/50'}\`}>
+            <NavLink 
+              to="/analytics" 
+              className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-colors ${isActive ? 'bg-gray-800 text-blue-400' : 'text-gray-400 hover:text-gray-100 hover:bg-gray-800/50'}`}
+            >
               <BarChart3 size={20} />
               <span>Analytics</span>
             </NavLink>
-            <NavLink to="/settings" className={({isActive}) => \`flex items-center space-x-3 px-4 py-3 rounded-xl transition-colors \${isActive ? 'bg-gray-800 text-blue-400' : 'text-gray-400 hover:text-gray-100 hover:bg-gray-800/50'}\`}>
+            <NavLink 
+              to="/settings" 
+              className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-colors ${isActive ? 'bg-gray-800 text-blue-400' : 'text-gray-400 hover:text-gray-100 hover:bg-gray-800/50'}`}
+            >
               <Settings size={20} />
               <span>Settings</span>
             </NavLink>
           </nav>
-          <div className="p-4">
-            <button 
-              onClick={startPipeline}
-              className="w-full flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-xl font-medium transition-colors"
-            >
-              <Play size={18} />
-              <span>New Episode</span>
-            </button>
-          </div>
         </aside>
 
         {/* Main Content */}

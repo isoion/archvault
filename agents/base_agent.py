@@ -1,44 +1,37 @@
-from abc import ABC, abstractmethod
-import time
+import os
+import json
+import urllib.request
 import logging
-from sqlalchemy.ext.asyncio import AsyncSession
-from backend.models.agent_log import AgentLog, AgentStatus
 
 logger = logging.getLogger(__name__)
 
-class BaseAgent(ABC):
+class BaseAgent:
     def __init__(self, name: str):
         self.name = name
-        self.cost = 0.0
+        self.api_key = "AIzaSyAsYi25Z-CY82nUdsG26mxJ1jh9yzNOffE"  # Dev key
+        self.model = "gemini-2.5-flash"
+        self.api_url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent?key={self.api_key}"
 
-    async def run(self, input_data: dict, db: AsyncSession, episode_id: int) -> dict:
-        log_entry = AgentLog(
-            episode_id=episode_id,
-            agent_name=self.name,
-            status=AgentStatus.WORKING,
-            input_summary=str(input_data)[:500]
-        )
-        db.add(log_entry)
-        await db.commit()
-        await db.refresh(log_entry)
+    async def call_llm(self, system_prompt: str, user_message: str, max_tokens: int = 4096) -> str:
+        headers = {"Content-Type": "application/json"}
+        payload = {
+            "contents": [{"role": "user", "parts": [{"text": user_message}]}],
+            "systemInstruction": {"parts": [{"text": system_prompt}]},
+            "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.4},
+        }
         
-        start_time = time.time()
+        # In a real async environment, we should use aiohttp, but using urllib for sync-in-async wrapper simplicity
+        req = urllib.request.Request(self.api_url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
         try:
-            output_data = await self.execute(input_data)
-            log_entry.status = AgentStatus.COMPLETED
-            log_entry.output_summary = str(output_data)[:500]
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+                text = body["candidates"][0]["content"]["parts"][0]["text"]
+                # Clean JSON markdown if present
+                text = text.strip()
+                if text.startswith("```"): text = text.split("```", 1)[1]
+                if text.startswith("json"): text = text[4:]
+                if text.endswith("```"): text = text[:-3]
+                return text.strip()
         except Exception as e:
-            logger.error(f"Error in {self.name}: {e}")
-            log_entry.status = AgentStatus.ERROR
-            log_entry.error_message = str(e)
-            output_data = {"error": str(e)}
-        finally:
-            log_entry.duration_sec = time.time() - start_time
-            log_entry.cost = self.cost
-            await db.commit()
-            
-        return output_data
-
-    @abstractmethod
-    async def execute(self, input_data: dict) -> dict:
-        pass
+            logger.error(f"LLM Call failed in {self.name}: {e}")
+            raise e

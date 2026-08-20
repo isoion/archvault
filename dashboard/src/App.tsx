@@ -1,12 +1,18 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom';
 import { LayoutDashboard, GitBranch, BarChart3, Settings, Play } from 'lucide-react';
 import Overview from './pages/Overview';
 import Pipeline from './pages/Pipeline';
 import Analytics from './pages/Analytics';
 import SettingsPage from './pages/Settings';
+import { useDashboardStore } from './stores/dashboardStore';
 
 function App() {
+  const { connectWebSocket } = useDashboardStore();
+
+  useEffect(() => {
+    connectWebSocket();
+  }, []);
   return (
     <Router>
       <div className="flex h-screen overflow-hidden bg-gray-950 text-gray-50">

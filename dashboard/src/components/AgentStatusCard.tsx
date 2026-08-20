@@ -28,7 +28,7 @@ export default function AgentStatusCard({ agent }: { agent: AgentStatus }) {
           <div className="w-full bg-gray-800 rounded-full h-1.5 mb-2">
             <div 
               className="bg-blue-500 h-1.5 rounded-full transition-all duration-500" 
-              style={{ width: \`\${agent.progress}%\` }}
+              style={{ width: `${agent.progress}%` }}
             />
           </div>
         )}

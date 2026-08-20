@@ -27,7 +27,7 @@ const MOCK_AGENTS: AgentStatus[] = [
   { name: 'Production Coordinator', status: 'idle', currentTask: 'Waiting for visual cuts', progress: 0, lastUpdated: new Date().toISOString() }
 ];
 
-export const useDashboardStore = create<DashboardState>((set) => ({
+export const useDashboardStore = create<DashboardState>((set, get) => ({
   episodes: MOCK_EPISODES,
   agentStatuses: MOCK_AGENTS,
   pipelineStats: { total: 2, inProgress: 1, completed: 1, failed: 0 },
@@ -38,11 +38,21 @@ export const useDashboardStore = create<DashboardState>((set) => ({
     { date: '2023-10-03', views: 15000, likes: 800, ctr: 4.5 },
   ],
   fetchEpisodes: () => {
-    // In a real app, this would be an API call
     console.log('Fetching episodes...');
   },
   startPipeline: async (topic: string, format_type: string) => {
     console.log(`Starting ${format_type} pipeline for: ${topic}`);
+    
+    // Reset agent statuses to idle
+    set((state) => ({
+      agentStatuses: state.agentStatuses.map(agent => ({
+        ...agent,
+        status: 'idle',
+        progress: 0,
+        currentTask: 'Waiting...'
+      }))
+    }));
+
     try {
       const res = await fetch('http://localhost:8000/api/pipeline/start', {
         method: 'POST',
@@ -61,7 +71,38 @@ export const useDashboardStore = create<DashboardState>((set) => ({
     )
   })),
   connectWebSocket: () => {
-    console.log('Connecting WebSocket...');
-    // Real implementation would connect to ws://localhost:8000/ws
+    console.log('Connecting WebSocket to ws://localhost:8000/ws...');
+    const ws = new WebSocket('ws://localhost:8000/ws');
+    
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        if (data.type === 'pipeline_update') {
+          const { stage, status, message } = data;
+          
+          let targetAgent = '';
+          if (stage === 'research') targetAgent = 'Chief Researcher';
+          if (stage === 'fact_checking') targetAgent = 'Fact-Checker';
+          if (stage === 'script_writing') targetAgent = 'Narrative Architect';
+          if (stage === 'visual_design') targetAgent = 'Visual Director';
+          if (stage === 'production') targetAgent = 'Production Coordinator';
+          
+          if (targetAgent) {
+            get().updateAgentStatus(targetAgent, {
+              status: status === 'started' ? 'working' : status === 'completed' ? 'completed' : 'idle',
+              currentTask: message || (status === 'started' ? `Processing ${stage}...` : `Finished ${stage}`),
+              progress: status === 'completed' ? 100 : status === 'started' ? 50 : 0
+            });
+          }
+        }
+      } catch (e) {
+        console.error('WS parse error', e);
+      }
+    };
+
+    ws.onclose = () => {
+      console.log('WebSocket disconnected. Reconnecting in 3s...');
+      setTimeout(() => get().connectWebSocket(), 3000);
+    };
   }
 }));

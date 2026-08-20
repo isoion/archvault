@@ -50,11 +50,11 @@ export default function CostTracker() {
                 dataKey="value"
               >
                 {MOCK_COST_BREAKDOWN.map((entry, index) => (
-                  <Cell key={\`cell-\${index}\`} fill={entry.color} />
+                  <Cell key={`cell-${index}`} fill={entry.color} />
                 ))}
               </Pie>
               <Tooltip 
-                formatter={(value: number) => \`$\${value.toFixed(2)}\`}
+                formatter={(value: number) => `$${value.toFixed(2)}`}
                 contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '0.5rem' }}
                 itemStyle={{ color: '#F9FAFB' }}
               />
